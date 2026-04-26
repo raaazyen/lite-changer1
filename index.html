@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lumen Atelier</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@300;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  background: #0b0b0b;
+  color: #f2f2f2;
+  font-family: 'Fraunces', serif;
+}
+
+/* LEFT PANEL */
+.left {
+  width: 380px;
+  padding: 28px;
+  background: #0a0a0a;
+  border-right: 1px solid #1c1c1c;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.title {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.title span {
+  font-style: italic;
+  color: #f3c58b;
+}
+
+.subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 10px;
+}
+
+/* SECTION LABEL */
+.section {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  opacity: 0.8;
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* COLOR INPUT (fake wheel replacement) */
+.color-picker {
+  width: 100%;
+  height: 180px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+/* SLIDERS */
+.slider {
+  width: 100%;
+  margin-top: 10px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #f3c58b;
+}
+
+/* AMBIANCE CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card {
+  background: #141414;
+  border: 1px solid #222;
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.card:hover {
+  border-color: #f3c58b;
+}
+
+.card.active {
+  border: 1px solid #f3c58b;
+}
+
+.card small {
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 0.6;
+}
+
+/* RIGHT PANEL */
+.right {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.preview {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #ffb36b, #2a1408);
+  transition: 0.3s ease;
+  filter: brightness(1);
+}
+
+/* TEXT OVERLAY */
+.bigtext {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  font-size: 90px;
+  opacity: 0.08;
+}
+
+/* MODE BUTTONS */
+.modes {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(255,255,255,0.08);
+  padding: 8px;
+  border-radius: 999px;
+  display: flex;
+  gap: 8px;
+}
+
+.modes button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: transparent;
+  color: white;
+  font-family: 'JetBrains Mono';
+  cursor: pointer;
+}
+
+.modes button.active {
+  background: white;
+  color: black;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT -->
+<div class="left">
+
+  <div>
+    <div class="title">Lumen <span>Atelier</span></div>
+    <div class="subtitle">table de lumière • édition 2026</div>
+  </div>
+
+  <div>
+    <div class="section">
+      <span>teinte</span>
+      <span id="hueVal">28°</span>
+    </div>
+    <input id="color" class="color-picker" type="color" value="#ff9a3c">
+  </div>
+
+  <div>
+    <div class="section">
+      <span>éclat</span>
+      <span id="brightVal">70%</span>
+    </div>
+    <input id="brightness" class="slider" type="range" min="0" max="100" value="70">
+  </div>
+
+  <div>
+    <div class="section">
+      <span>intensité</span>
+      <span id="intVal">100%</span>
+    </div>
+    <input id="intensity" class="slider" type="range" min="0" max="100" value="100">
+  </div>
+
+  <div>
+    <div class="section">
+      <span>ambiances</span>
+    </div>
+
+    <div class="cards">
+      <div class="card active" data-color="#ff9a3c">
+        01<br><b>Bougie</b><br><small>warm</small>
+      </div>
+      <div class="card" data-color="#f2d6a2">
+        02<br><b>Matin pâle</b><br><small>soft</small>
+      </div>
+      <div class="card" data-color="#ffffff">
+        03<br><b>Plein midi</b><br><small>clean</small>
+      </div>
+      <div class="card" data-color="#3aa6ff">
+        04<br><b>Bleu nuit</b><br><small>cool</small>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+  <div class="preview" id="preview"></div>
+  <div class="bigtext">Bougie</div>
+
+  <div class="modes">
+    <button class="active">HALO</button>
+    <button>PLEIN</button>
+    <button>RESPIRATION</button>
+  </div>
+</div>
+
+<script>
+const color = document.getElementById('color');
+const brightness = document.getElementById('brightness');
+const intensity = document.getElementById('intensity');
+const preview = document.getElementById('preview');
+
+const hueVal = document.getElementById('hueVal');
+const brightVal = document.getElementById('brightVal');
+const intVal = document.getElementById('intVal');
+
+function update() {
+  const c = color.value;
+  const b = brightness.value;
+  const i = intensity.value;
+
+  preview.style.background = `
+    radial-gradient(circle at center,
+    ${c},
+    #1a0c05)
+  `;
+
+  preview.style.filter = `brightness(${b/100}) saturate(${i/80})`;
+
+  brightVal.textContent = b + "%";
+  intVal.textContent = i + "%";
+}
+
+color.addEventListener('input', update);
+brightness.addEventListener('input', update);
+intensity.addEventListener('input', update);
+
+/* ambience cards */
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+
+    color.value = card.dataset.color;
+    update();
+  });
+});
+
+update();
+</script>
+
+</body>
+</html>
